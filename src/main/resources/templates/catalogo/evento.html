@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: cabecalho('Detalhes do evento')}"></head>
+  <body class="">
+    <header th:replace="~{fragments/layout :: navegacao}"></header>
+    <main class="container main-content" id="conteudo">
+      <div th:replace="~{fragments/layout :: mensagens}"></div>
+      <a class="back" th:href="@{/}">← Agenda de eventos</a>
+      <header class="event-hero">
+        <div>
+          <span class="category-tag" th:text="${evento.categoria.nome}"></span>
+          <h1 th:text="${evento.titulo}"></h1>
+          <p class="description" th:text="${evento.descricao}"></p>
+        </div>
+        <dl class="info-box">
+          <dt>Período</dt>
+          <dd th:text="|${#temporals.format(evento.dataInicio,'dd/MM/yyyy')} a ${#temporals.format(evento.dataFim,'dd/MM/yyyy')}|"></dd>
+          <dt>Local</dt>
+          <dd th:text="${evento.local}"></dd>
+          <dt>Organização</dt>
+          <dd th:text="${evento.organizador.nome}"></dd>
+        </dl>
+      </header>
+      <section>
+        <div class="section-heading">
+          <div>
+            <h2>Programação</h2>
+            <p class="muted">Atividades por ordem de início</p>
+          </div>
+        </div>
+        <div class="empty" th:if="${#lists.isEmpty(programacao)}">
+          <h3>Programação em preparação</h3>
+          <p>As atividades aparecerão aqui quando forem cadastradas.</p>
+        </div>
+        <article class="activity-row" th:each="item : ${programacao}" th:with="a=${item.atividade}">
+          <div class="activity-date">
+            <b th:text="${#temporals.format(a.inicio,'dd/MM')}"></b>
+            <span th:text="${#temporals.format(a.inicio,'HH:mm')}"></span>
+          </div>
+          <div class="activity-info">
+            <span class="type-label" th:text="${a.tipo}"></span>
+            <h3 th:text="${a.titulo}"></h3>
+            <p th:text="|${a.ministrante} · ${a.cargaHoraria} h|"></p>
+            <small th:text="|Término em ${#temporals.format(a.fim,'dd/MM/yyyy, HH:mm')}|"></small>
+          </div>
+          <div class="activity-action">
+            <strong th:text="${item.vagasRestantes == 0 ? 'Vagas esgotadas' : (item.vagasRestantes == 1 ? '1 vaga restante' : item.vagasRestantes + ' vagas restantes')}"></strong>
+            <a sec:authorize="isAnonymous()" th:if="${item.vagasRestantes > 0}" class="btn btn-outline-secondary" th:href="@{/login}">Entrar para se inscrever</a>
+            <form sec:authorize="hasRole('PARTICIPANTE')" th:if="${item.vagasRestantes > 0}" method="post" th:action="@{/participante/atividades/{id}/inscrever(id=${a.id})}">
+              <button class="btn btn-primary">Inscrever-se</button>
+            </form>
+            <form sec:authorize="hasRole('PARTICIPANTE')" th:if="${item.vagasRestantes == 0}" method="post" th:action="@{/participante/atividades/{id}/espera(id=${a.id})}">
+              <button class="btn btn-outline-secondary">Entrar na lista de espera</button>
+            </form>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer th:replace="~{fragments/layout :: rodape}"></footer>
+  </body>
+</html>

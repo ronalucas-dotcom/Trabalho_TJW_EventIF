@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: cabecalho('Minhas inscrições')}"></head>
+  <body class="">
+    <header th:replace="~{fragments/layout :: navegacao}"></header>
+    <main class="container main-content" id="conteudo">
+      <div th:replace="~{fragments/layout :: mensagens}"></div>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">Área do participante</div>
+          <h1>Minhas inscrições</h1>
+        </div>
+        <a class="btn btn-outline-secondary" th:href="@{/}">Explorar eventos</a>
+      </div>
+      <div class="empty" th:if="${#lists.isEmpty(inscricoes) and #lists.isEmpty(esperas)}">
+        <h2>Você ainda não tem inscrições</h2>
+        <p>Escolha um evento na agenda para conhecer as atividades disponíveis.</p>
+        <a class="btn btn-primary" th:href="@{/}">Ver agenda</a>
+      </div>
+      <div class="list-stack">
+        <article class="entry-card" th:each="i : ${inscricoes}" th:with="a=${i.atividade}, e=${i.atividade.evento}">
+          <div class="entry-heading">
+            <div>
+              <div class="eyebrow" th:text="${e.titulo}"></div>
+              <h2 th:text="${a.titulo}"></h2>
+            </div>
+            <span class="status" th:classappend="${e.status.name()}" th:text="${e.status}"></span>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>Atividade</dt>
+              <dd th:text="${#temporals.format(a.inicio,'dd/MM/yyyy, HH:mm')}"></dd>
+            </div>
+            <div>
+              <dt>Inscrição confirmada em</dt>
+              <dd th:text="${#temporals.format(i.dataHora,'dd/MM/yyyy, HH:mm')}"></dd>
+            </div>
+            <div>
+              <dt>Presença</dt>
+              <dd th:text="${i.presente ? 'Confirmada' : 'Sem presença registrada'}"></dd>
+            </div>
+          </dl>
+          <div class="actions" th:if="${i.certificadoDisponivel or i.cancelavel}">
+            <a th:if="${i.certificadoDisponivel}" class="btn btn-primary" th:href="@{/participante/eventos/{id}/certificado(id=${e.id})}">Ver certificado do evento</a>
+            <form th:if="${i.cancelavel}" method="post" th:action="@{/participante/inscricoes/{id}/cancelar(id=${i.id})}" data-confirm="Cancelar sua inscrição nesta atividade? Sua vaga será liberada.">
+              <button class="btn btn-outline-danger">Cancelar inscrição</button>
+            </form>
+          </div>
+        </article>
+      </div>
+      <section th:unless="${#lists.isEmpty(esperas)}">
+        <h2>Lista de espera</h2>
+        <p>Quando uma vaga abrir, a primeira pessoa da fila com horário disponível será inscrita automaticamente.</p>
+        <article class="entry-card" th:each="pedido : ${esperas}">
+          <div class="eyebrow" th:text="${pedido.atividade.evento.titulo}"></div>
+          <h3 th:text="${pedido.atividade.titulo}"></h3>
+          <form method="post" th:action="@{/participante/atividades/{id}/espera/sair(id=${pedido.atividade.id})}" data-confirm="Sair desta lista de espera?">
+            <button class="btn btn-outline-secondary">Sair da lista de espera</button>
+          </form>
+        </article>
+      </section>
+    </main>
+    <footer th:replace="~{fragments/layout :: rodape}"></footer>
+  </body>
+</html>

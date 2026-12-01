@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: cabecalho('Formulário de evento')}"></head>
+  <body class="">
+    <header th:replace="~{fragments/layout :: navegacao}"></header>
+    <main class="container main-content" id="conteudo">
+      <div th:replace="~{fragments/layout :: mensagens}"></div>
+      <a class="back" th:href="@{/organizador/eventos}">← Meus eventos</a>
+      <section class="form-panel wide">
+        <div class="eyebrow">Área do organizador</div>
+        <h1 th:text="${eventoId == null ? 'Criar evento' : 'Editar evento'}"></h1>
+        <form method="post" th:action="${eventoId == null} ? @{/organizador/eventos} : @{/organizador/eventos/{id}(id=${eventoId})}" th:object="${form}">
+          <div class="alert alert-danger" role="alert" th:if="${#fields.hasGlobalErrors()}">
+            <p class="mb-0" th:each="erro : ${#fields.globalErrors()}" th:text="${erro}"></p>
+          </div>
+          <div class="field">
+            <label for="titulo">Título</label>
+            <input class="form-control" id="titulo" type="text" th:field="*{titulo}" th:errorclass="is-invalid" required aria-describedby="titulo-erro">
+            <small id="titulo-erro" class="field-error" th:errors="*{titulo}"></small>
+          </div>
+          <div class="field">
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" rows="4" class="form-control" th:field="*{descricao}" th:errorclass="is-invalid" aria-describedby="descricao-erro" required></textarea>
+            <small id="descricao-erro" class="field-error" th:errors="*{descricao}"></small>
+          </div>
+          <div class="field">
+            <label for="local">Local</label>
+            <input class="form-control" id="local" type="text" th:field="*{local}" th:errorclass="is-invalid" required aria-describedby="local-erro">
+            <small id="local-erro" class="field-error" th:errors="*{local}"></small>
+          </div>
+          <div class="field">
+            <label for="categoriaId">Categoria</label>
+            <select id="categoriaId" class="form-select" th:field="*{categoriaId}" th:errorclass="is-invalid" aria-describedby="categoriaId-erro" required>
+              <option value="">Selecione uma categoria</option>
+              <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nome}"></option>
+            </select>
+            <small id="categoriaId-erro" class="field-error" th:errors="*{categoriaId}"></small>
+            <small class="muted" th:if="${#lists.isEmpty(categorias)}">Solicite ao administrador o cadastro de uma categoria.</small>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="dataInicio">Data inicial</label>
+              <input class="form-control" id="dataInicio" type="date" th:field="*{dataInicio}" th:errorclass="is-invalid" required aria-describedby="dataInicio-erro">
+              <small id="dataInicio-erro" class="field-error" th:errors="*{dataInicio}"></small>
+            </div>
+            <div class="field">
+              <label for="dataFim">Data final</label>
+              <input class="form-control" id="dataFim" type="date" th:field="*{dataFim}" th:errorclass="is-invalid" required aria-describedby="dataFim-erro">
+              <small id="dataFim-erro" class="field-error" th:errors="*{dataFim}"></small>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary">Salvar evento</button>
+            <a class="btn btn-outline-secondary" th:href="@{/organizador/eventos}">Voltar</a>
+          </div>
+        </form>
+      </section>
+    </main>
+    <footer th:replace="~{fragments/layout :: rodape}"></footer>
+  </body>
+</html>

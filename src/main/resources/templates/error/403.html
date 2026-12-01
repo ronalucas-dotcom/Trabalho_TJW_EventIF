@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: cabecalho('Acesso negado')}"></head>
+  <body class="">
+    <header th:replace="~{fragments/layout :: navegacao}"></header>
+    <main class="container main-content" id="conteudo">
+      <div th:replace="~{fragments/layout :: mensagens}"></div>
+      <section class="form-panel account-panel error-page">
+        <div class="eyebrow">Erro 403</div>
+        <h1>Acesso negado</h1>
+        <p>Sua conta não tem permissão para acessar este recurso.</p>
+        <a class="btn btn-primary" th:href="@{/}">Voltar à agenda</a>
+      </section>
+    </main>
+    <footer th:replace="~{fragments/layout :: rodape}"></footer>
+  </body>
+</html>

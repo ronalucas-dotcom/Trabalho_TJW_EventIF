@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: cabecalho('Certificado de participação')}"></head>
+  <body class="certificate-page">
+    <header th:replace="~{fragments/layout :: navegacao}"></header>
+    <main class="container main-content" id="conteudo">
+      <div th:replace="~{fragments/layout :: mensagens}"></div>
+      <div class="certificate-tools">
+        <a class="back" th:href="@{/participante/inscricoes}">← Minhas inscrições</a>
+        <div class="actions">
+          <a class="btn btn-primary" th:href="@{/participante/eventos/{id}/certificado.pdf(id=${eventoId})}">Baixar PDF</a>
+          <button class="btn btn-outline-secondary" type="button" data-print>Imprimir certificado</button>
+        </div>
+      </div>
+      <article class="certificate">
+        <div class="certificate-brand">Event<span>IF</span></div>
+        <div class="certificate-rule" aria-hidden="true"></div>
+        <h1>Certificado de participação</h1>
+        <p>Certificamos que</p>
+        <h2 th:text="${certificado.nomeParticipante}"></h2>
+        <p>participou das atividades do evento <strong th:text="${certificado.tituloEvento}"></strong>, com carga horária total de <strong th:text="|${certificado.cargaHorariaTotal} h|"></strong>.</p>
+        <div class="certificate-signature">Sistema de Eventos Acadêmicos · IFCE</div>
+      </article>
+    </main>
+    <footer th:replace="~{fragments/layout :: rodape}"></footer>
+  </body>
+</html>

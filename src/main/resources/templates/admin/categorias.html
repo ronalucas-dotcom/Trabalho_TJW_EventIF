@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: cabecalho('Categorias')}"></head>
+  <body class="">
+    <header th:replace="~{fragments/layout :: navegacao}"></header>
+    <main class="container main-content" id="conteudo">
+      <div th:replace="~{fragments/layout :: mensagens}"></div>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">Administração</div>
+          <h1>Categorias</h1>
+        </div>
+      </div>
+      <div class="admin-grid">
+        <section class="form-panel">
+          <h2 th:text="${categoriaId == null ? 'Criar categoria' : 'Editar categoria'}"></h2>
+          <form method="post" th:action="${categoriaId == null} ? @{/admin/categorias} : @{/admin/categorias/{id}(id=${categoriaId})}" th:object="${form}">
+            <div class="alert alert-danger" role="alert" th:if="${#fields.hasGlobalErrors()}">
+              <p class="mb-0" th:each="erro : ${#fields.globalErrors()}" th:text="${erro}"></p>
+            </div>
+            <div class="field">
+              <label for="nome">Nome da categoria</label>
+              <input class="form-control" id="nome" type="text" th:field="*{nome}" th:errorclass="is-invalid" required aria-describedby="nome-erro">
+              <small id="nome-erro" class="field-error" th:errors="*{nome}"></small>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary">Salvar categoria</button>
+              <a th:if="${categoriaId != null}" class="btn btn-outline-secondary" th:href="@{/admin/categorias}">Cancelar</a>
+            </div>
+          </form>
+        </section>
+        <section>
+          <h2>Categorias cadastradas</h2>
+          <div class="empty" th:if="${#lists.isEmpty(categorias)}">Nenhuma categoria cadastrada.</div>
+          <div class="table-responsive" th:unless="${#lists.isEmpty(categorias)}">
+            <table class="table">
+              <caption class="visually-hidden">Gerenciamento de categorias</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Nome</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="c : ${categorias}">
+                  <th scope="row" th:text="${c.nome}"></th>
+                  <td>
+                    <div class="actions">
+                      <a class="btn btn-outline-secondary btn-sm" th:href="@{/admin/categorias/{id}/editar(id=${c.id})}">Editar</a>
+                      <form method="post" th:action="@{/admin/categorias/{id}/excluir(id=${c.id})}" data-confirm="Excluir esta categoria?">
+                        <button class="btn btn-outline-danger btn-sm">Excluir</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: rodape}"></footer>
+  </body>
+</html>

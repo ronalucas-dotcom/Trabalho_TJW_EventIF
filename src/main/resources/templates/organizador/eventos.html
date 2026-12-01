@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: cabecalho('Meus eventos')}"></head>
+  <body class="">
+    <header th:replace="~{fragments/layout :: navegacao}"></header>
+    <main class="container main-content" id="conteudo">
+      <div th:replace="~{fragments/layout :: mensagens}"></div>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">Área do organizador</div>
+          <h1>Meus eventos</h1>
+        </div>
+        <a class="btn btn-primary" th:href="@{/organizador/eventos/novo}">Criar evento</a>
+      </div>
+      <div class="empty" th:if="${#lists.isEmpty(eventos)}">
+        <h2>Seu primeiro evento começa aqui</h2>
+        <p>Crie um evento em rascunho para preparar a programação.</p>
+      </div>
+      <div class="list-stack">
+        <article class="entry-card" th:each="e : ${eventos}">
+          <div class="entry-heading">
+            <div>
+              <span class="type-label" th:text="${e.categoria.nome}"></span>
+              <h2 th:text="${e.titulo}"></h2>
+            </div>
+            <span class="status" th:classappend="${e.status.name()}" th:text="${e.status}"></span>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>Período</dt>
+              <dd th:text="|${#temporals.format(e.dataInicio,'dd/MM/yyyy')} a ${#temporals.format(e.dataFim,'dd/MM/yyyy')}|"></dd>
+            </div>
+            <div>
+              <dt>Local</dt>
+              <dd th:text="${e.local}"></dd>
+            </div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-outline-secondary" th:href="@{/organizador/eventos/{id}/atividades(id=${e.id})}">Gerenciar atividades</a>
+            <a th:if="${e.status.name() != 'ENCERRADO'}" class="btn btn-outline-secondary" th:href="@{/organizador/eventos/{id}/editar(id=${e.id})}">Editar evento</a>
+            <form th:if="${e.status.name() == 'RASCUNHO'}" method="post" th:action="@{/organizador/eventos/{id}/publicar(id=${e.id})}" data-confirm="Publicar o evento e abrir as inscrições?">
+              <button class="btn btn-primary">Publicar</button>
+            </form>
+            <form th:if="${e.status.name() == 'PUBLICADO'}" method="post" th:action="@{/organizador/eventos/{id}/encerrar(id=${e.id})}" data-confirm="Encerrar o evento e finalizar as inscrições?">
+              <button class="btn btn-outline-secondary">Encerrar evento</button>
+            </form>
+            <form method="post" th:action="@{/organizador/eventos/{id}/excluir(id=${e.id})}" data-confirm="Excluir este evento? Esta ação é definitiva.">
+              <button class="btn btn-outline-danger">Excluir</button>
+            </form>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: rodape}"></footer>
+  </body>
+</html>

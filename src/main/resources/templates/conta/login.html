@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: cabecalho('Entrar')}"></head>
+  <body class="">
+    <header th:replace="~{fragments/layout :: navegacao}"></header>
+    <main class="container main-content" id="conteudo">
+      <div th:replace="~{fragments/layout :: mensagens}"></div>
+      <section class="form-panel account-panel">
+        <div class="eyebrow">Acesso à conta</div>
+        <h1>Entrar</h1>
+        <div class="alert alert-danger" role="alert" th:if="${param.error}">E-mail ou senha inválidos.</div>
+        <div class="alert alert-success" role="status" th:if="${param.logout}">Você saiu da sua conta.</div>
+        <div class="alert alert-info" role="status" th:if="${param.expirado}">Seus perfis de acesso foram atualizados. Entre novamente para continuar.</div>
+        <form method="post" th:action="@{/login}">
+          <div class="field">
+            <label for="username">E-mail</label>
+            <input class="form-control" id="username" name="username" type="email" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="password">Senha</label>
+            <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn btn-primary w-100">Entrar</button>
+        </form>
+        <p class="after-form">Primeira visita? <a th:href="@{/cadastro}">Crie sua conta</a>.</p>
+      </section>
+    </main>
+    <footer th:replace="~{fragments/layout :: rodape}"></footer>
+  </body>
+</html>

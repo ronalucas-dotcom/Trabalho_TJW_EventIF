@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:fragment="cabecalho(titulo)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${titulo} · EventIF|">EventIF</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/eventif.css}">
+    <script defer th:src="@{/js/eventif.js}"></script>
+  </head>
+  <body>
+    <header th:fragment="navegacao" class="site-header">
+      <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+      <nav class="container navbar navbar-expand-lg" aria-label="Navegação principal">
+        <a class="wordmark" th:href="@{/}" aria-label="EventIF, início"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Event<span>IF</span></a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="links-menu" data-menu>Menu</button>
+        <div class="site-links" id="links-menu">
+          <a th:href="@{/}">Agenda</a>
+          <a sec:authorize="hasRole('PARTICIPANTE')" th:href="@{/participante/inscricoes}">Minhas inscrições</a>
+          <a sec:authorize="hasRole('ORGANIZADOR')" th:href="@{/organizador/eventos}">Meus eventos</a>
+          <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/categorias}">Categorias</a>
+          <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/usuarios}">Usuários</a>
+          <div class="account-links" sec:authorize="isAnonymous()">
+            <a th:href="@{/login}">Entrar</a>
+            <a class="btn btn-primary btn-sm" th:href="@{/cadastro}">Criar conta</a>
+          </div>
+          <form class="account-links" sec:authorize="isAuthenticated()" method="post" th:action="@{/logout}">
+            <button class="btn btn-outline-secondary btn-sm">Sair</button>
+          </form>
+        </div>
+      </nav>
+    </header>
+    <div th:fragment="mensagens" aria-live="polite">
+      <div class="alert alert-success" th:if="${sucesso}" th:text="${sucesso}"></div>
+      <div class="alert alert-danger" role="alert" th:if="${erro}" th:text="${erro}"></div>
+    </div>
+    <footer th:fragment="rodape" class="site-footer">
+      <div class="container">
+        <a class="footer-mark" th:href="@{/}">EventIF</a>
+        <span>Eventos acadêmicos · IFCE</span>
+      </div>
+    </footer>
+  </body>
+</html>

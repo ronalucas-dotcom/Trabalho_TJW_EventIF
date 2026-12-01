@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: cabecalho('Agenda de eventos')}"></head>
+  <body class="">
+    <header th:replace="~{fragments/layout :: navegacao}"></header>
+    <main class="container main-content" id="conteudo">
+      <div th:replace="~{fragments/layout :: mensagens}"></div>
+      <section class="agenda-cover">
+        <div class="cover-copy">
+          <div class="eyebrow"><i aria-hidden="true"></i> Instituto Federal do Ceará</div>
+          <h1>Agenda de<br><em>eventos.</em></h1>
+          <p>Encontre semanas de curso, congressos e jornadas acadêmicas e inscreva-se nas atividades.</p>
+        </div>
+        <div class="cover-art" aria-hidden="true">
+          <div class="art-grid"></div>
+          <div class="arch arch-1"></div>
+          <div class="arch arch-2"></div>
+          <div class="arch arch-3"></div>
+          <div class="art-dot"></div>
+        </div>
+      </section>
+      <section aria-labelledby="programacao" class="catalog-section">
+        <div class="section-heading">
+          <div>
+            <h2 id="programacao">Eventos publicados</h2>
+            <p class="muted" th:text="|${eventos.totalElements} ${eventos.totalElements == 1 ? 'evento encontrado' : 'eventos encontrados'}|"></p>
+          </div>
+          <form th:action="@{/}" method="get" class="filter-bar">
+            <div>
+              <label for="categoria">Categoria</label>
+              <select class="form-select" id="categoria" name="categoria">
+                <option value="">Todas as categorias</option>
+                <option th:each="c : ${categorias}" th:value="${c.id}" th:selected="${c.id == categoriaSelecionada}" th:text="${c.nome}"></option>
+              </select>
+            </div>
+            <button class="btn btn-outline-secondary">Filtrar</button>
+          </form>
+        </div>
+        <div class="empty" th:if="${eventos.empty}">
+          <h3>Nenhum evento por aqui</h3>
+          <p>Consulte a agenda completa ou volte para conferir novas publicações.</p>
+          <a th:href="@{/}">Ver toda a agenda</a>
+        </div>
+        <div class="events-grid" th:unless="${eventos.empty}">
+          <article class="event-card" th:each="ev : ${eventos.content}">
+            <div class="card-top">
+              <span class="category-tag" th:text="${ev.categoria.nome}"></span>
+              <time class="date-stamp" th:datetime="${ev.dataInicio}"><b th:text="${#temporals.format(ev.dataInicio, 'dd')}"></b><small th:text="${#temporals.format(ev.dataInicio, 'MMM', #locale)}"></small></time>
+            </div>
+            <h3><a th:text="${ev.titulo}" th:href="@{/eventos/{id}(id=${ev.id})}"></a></h3>
+            <p class="summary" th:text="${ev.descricao}"></p>
+            <dl class="event-meta">
+              <dt>Período</dt>
+              <dd th:text="|${#temporals.format(ev.dataInicio,'dd/MM/yyyy')} a ${#temporals.format(ev.dataFim,'dd/MM/yyyy')}|"></dd>
+              <dt>Local</dt>
+              <dd th:text="${ev.local}"></dd>
+            </dl>
+            <a class="card-link" th:href="@{/eventos/{id}(id=${ev.id})}">Ver programação <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <nav class="pager" aria-label="Páginas de eventos" th:if="${eventos.totalPages > 1 or eventos.number > 0}">
+          <a class="btn btn-outline-secondary" th:if="${eventos.hasPrevious()}" th:href="@{/(categoria=${categoriaSelecionada},pagina=${eventos.number - 1})}">Anterior</a>
+          <span th:if="${eventos.number < eventos.totalPages}" th:text="|Página ${eventos.number + 1} de ${eventos.totalPages}|"></span>
+          <a class="btn btn-outline-secondary" th:if="${eventos.hasNext()}" th:href="@{/(categoria=${categoriaSelecionada},pagina=${eventos.number + 1})}">Próxima</a>
+        </nav>
+      </section>
+    </main>
+    <footer th:replace="~{fragments/layout :: rodape}"></footer>
+  </body>
+</html>

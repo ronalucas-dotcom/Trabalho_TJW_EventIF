@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: cabecalho('Formulário de atividade')}"></head>
+  <body class="">
+    <header th:replace="~{fragments/layout :: navegacao}"></header>
+    <main class="container main-content" id="conteudo">
+      <div th:replace="~{fragments/layout :: mensagens}"></div>
+      <a class="back" th:href="@{/organizador/eventos/{e}/atividades(e=${evento.id})}">← Atividades</a>
+      <section class="form-panel wide">
+        <div class="eyebrow" th:text="${evento.titulo}"></div>
+        <h1 th:text="${atividadeId == null ? 'Criar atividade' : 'Editar atividade'}"></h1>
+        <p class="muted" th:text="|Período do evento: ${#temporals.format(evento.dataInicio,'dd/MM/yyyy')} a ${#temporals.format(evento.dataFim,'dd/MM/yyyy')}.|"></p>
+        <form method="post" th:action="${atividadeId == null} ? @{/organizador/eventos/{e}/atividades(e=${evento.id})} : @{/organizador/eventos/{e}/atividades/{id}(e=${evento.id},id=${atividadeId})}" th:object="${form}">
+          <div class="alert alert-danger" role="alert" th:if="${#fields.hasGlobalErrors()}">
+            <p class="mb-0" th:each="erro : ${#fields.globalErrors()}" th:text="${erro}"></p>
+          </div>
+          <div class="field">
+            <label for="titulo">Título</label>
+            <input class="form-control" id="titulo" type="text" th:field="*{titulo}" th:errorclass="is-invalid" required aria-describedby="titulo-erro">
+            <small id="titulo-erro" class="field-error" th:errors="*{titulo}"></small>
+          </div>
+          <div class="field">
+            <label for="tipo">Tipo</label>
+            <select id="tipo" class="form-select" th:field="*{tipo}" th:errorclass="is-invalid" aria-describedby="tipo-erro" required>
+              <option value="">Selecione o tipo</option>
+              <option th:each="t : ${tipos}" th:value="${t}" th:text="${#strings.capitalize(#strings.toLowerCase(t.name()))}"></option>
+            </select>
+            <small id="tipo-erro" class="field-error" th:errors="*{tipo}"></small>
+          </div>
+          <div class="field">
+            <label for="ministrante">Ministrante</label>
+            <input class="form-control" id="ministrante" type="text" th:field="*{ministrante}" th:errorclass="is-invalid" required aria-describedby="ministrante-erro">
+            <small id="ministrante-erro" class="field-error" th:errors="*{ministrante}"></small>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="inicio">Início</label>
+              <input class="form-control" id="inicio" type="datetime-local" th:field="*{inicio}" th:errorclass="is-invalid" required aria-describedby="inicio-erro">
+              <small id="inicio-erro" class="field-error" th:errors="*{inicio}"></small>
+            </div>
+            <div class="field">
+              <label for="fim">Término</label>
+              <input class="form-control" id="fim" type="datetime-local" th:field="*{fim}" th:errorclass="is-invalid" required aria-describedby="fim-erro">
+              <small id="fim-erro" class="field-error" th:errors="*{fim}"></small>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="cargaHoraria">Carga horária (h)</label>
+              <input class="form-control" id="cargaHoraria" type="number" th:field="*{cargaHoraria}" th:errorclass="is-invalid" min="1" required aria-describedby="cargaHoraria-erro">
+              <small id="cargaHoraria-erro" class="field-error" th:errors="*{cargaHoraria}"></small>
+            </div>
+            <div class="field">
+              <label for="vagas">Número de vagas</label>
+              <input class="form-control" id="vagas" type="number" th:field="*{vagas}" th:errorclass="is-invalid" min="1" required aria-describedby="vagas-erro">
+              <small id="vagas-erro" class="field-error" th:errors="*{vagas}"></small>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary">Salvar atividade</button>
+            <a class="btn btn-outline-secondary" th:href="@{/organizador/eventos/{e}/atividades(e=${evento.id})}">Voltar</a>
+          </div>
+        </form>
+      </section>
+    </main>
+    <footer th:replace="~{fragments/layout :: rodape}"></footer>
+  </body>
+</html>

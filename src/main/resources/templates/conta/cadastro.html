@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: cabecalho('Criar conta')}"></head>
+  <body class="">
+    <header th:replace="~{fragments/layout :: navegacao}"></header>
+    <main class="container main-content" id="conteudo">
+      <div th:replace="~{fragments/layout :: mensagens}"></div>
+      <section class="form-panel account-panel">
+        <div class="eyebrow">Participante</div>
+        <h1>Criar conta</h1>
+        <form method="post" th:action="@{/cadastro}" th:object="${form}">
+          <div class="alert alert-danger" role="alert" th:if="${#fields.hasGlobalErrors()}">
+            <p class="mb-0" th:each="erro : ${#fields.globalErrors()}" th:text="${erro}"></p>
+          </div>
+          <div class="field">
+            <label for="nome">Nome completo</label>
+            <input class="form-control" id="nome" type="text" th:field="*{nome}" th:errorclass="is-invalid" autocomplete="name" required aria-describedby="nome-erro">
+            <small id="nome-erro" class="field-error" th:errors="*{nome}"></small>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input class="form-control" id="email" type="email" th:field="*{email}" th:errorclass="is-invalid" autocomplete="email" required aria-describedby="email-erro">
+            <small id="email-erro" class="field-error" th:errors="*{email}"></small>
+          </div>
+          <div class="field">
+            <label for="senha">Senha</label>
+            <input class="form-control" id="senha" type="password" autocomplete="new-password" th:errorclass="is-invalid" th:field="*{senha}" aria-describedby="senha-ajuda senha-erro" minlength="8" maxlength="72" required>
+            <small id="senha-ajuda">Use de 8 a 72 caracteres.</small>
+            <small id="senha-erro" class="field-error" th:errors="*{senha}"></small>
+          </div>
+          <button class="btn btn-primary w-100">Criar conta</button>
+        </form>
+        <p class="after-form">Já tem uma conta? <a th:href="@{/login}">Entrar</a>.</p>
+      </section>
+    </main>
+    <footer th:replace="~{fragments/layout :: rodape}"></footer>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: cabecalho('Não foi possível concluir')}"></head>
+  <body class="">
+    <header th:replace="~{fragments/layout :: navegacao}"></header>
+    <main class="container main-content" id="conteudo">
+      <div th:replace="~{fragments/layout :: mensagens}"></div>
+      <section class="form-panel account-panel error-page">
+        <div class="eyebrow">Erro na solicitação</div>
+        <h1>Não foi possível concluir</h1>
+        <p>Volte à agenda para continuar. Se o problema persistir, procure a organização do evento.</p>
+        <a class="btn btn-primary" th:href="@{/}">Voltar à agenda</a>
+      </section>
+    </main>
+    <footer th:replace="~{fragments/layout :: rodape}"></footer>
+  </body>
+</html>

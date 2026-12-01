@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: cabecalho('Usuários e perfis')}"></head>
+  <body class="">
+    <header th:replace="~{fragments/layout :: navegacao}"></header>
+    <main class="container main-content" id="conteudo">
+      <div th:replace="~{fragments/layout :: mensagens}"></div>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">Administração</div>
+          <h1>Usuários e perfis</h1>
+        </div>
+      </div>
+      <div class="empty" th:if="${#lists.isEmpty(usuarios)}">Nenhum usuário cadastrado.</div>
+      <div class="table-responsive" th:unless="${#lists.isEmpty(usuarios)}">
+        <table class="table">
+          <caption class="visually-hidden">Contas e atribuição do perfil de organizador</caption>
+          <thead>
+            <tr>
+              <th scope="col">Nome</th>
+              <th scope="col">E-mail</th>
+              <th scope="col">Perfis</th>
+              <th scope="col">Acesso de organizador</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="u : ${usuarios}">
+              <th scope="row" th:text="${u.nome}"></th>
+              <td th:text="${u.email}"></td>
+              <td>
+                <span class="role-chip" th:each="p : ${u.perfis}" th:text="${#strings.capitalize(#strings.toLowerCase(#strings.substringAfter(p.nome,'ROLE_')))}"></span>
+              </td>
+              <td>
+                <form method="post" th:action="@{/admin/usuarios/{id}/organizador(id=${u.id})}" th:attr="data-confirm=|${u.organizador ? 'Remover' : 'Conceder'} o perfil de organizador de ${u.nome}?|">
+                  <input type="hidden" name="conceder" th:value="${!u.organizador}">
+                  <button class="btn btn-outline-secondary btn-sm" th:text="${u.organizador ? 'Remover perfil' : 'Conceder perfil'}"></button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: rodape}"></footer>
+  </body>
+</html>

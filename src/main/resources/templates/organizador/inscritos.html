@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: cabecalho('Inscritos e presença')}"></head>
+  <body class="">
+    <header th:replace="~{fragments/layout :: navegacao}"></header>
+    <main class="container main-content" id="conteudo">
+      <div th:replace="~{fragments/layout :: mensagens}"></div>
+      <a class="back" th:href="@{/organizador/eventos/{e}/atividades(e=${evento.id})}">← Atividades</a>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow" th:text="${evento.titulo}"></div>
+          <h1>Inscritos e presença</h1>
+          <p class="muted" th:text="${atividade.titulo}"></p>
+        </div>
+      </div>
+      <div class="empty" th:if="${#lists.isEmpty(inscritos)}">
+        <h2>Nenhuma inscrição recebida</h2>
+        <p>Os participantes inscritos nesta atividade aparecerão aqui.</p>
+      </div>
+      <form th:unless="${#lists.isEmpty(inscritos)}" method="post" th:action="@{/organizador/eventos/{e}/atividades/{id}/presenca(e=${evento.id},id=${atividade.id})}" data-confirm="Salvar a presença conforme os campos marcados?">
+        <div class="table-responsive">
+          <table class="table">
+            <caption class="visually-hidden">Participantes inscritos nesta atividade</caption>
+            <thead>
+              <tr>
+                <th scope="col">Participante</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Inscrição</th>
+                <th scope="col">Presente</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="i : ${inscritos}">
+                <th scope="row" th:text="${i.usuario.nome}"></th>
+                <td th:text="${i.usuario.email}"></td>
+                <td th:text="${#temporals.format(i.dataHora,'dd/MM/yyyy, HH:mm')}"></td>
+                <td>
+                  <input th:disabled="${evento.status.name() == 'ENCERRADO'}" class="form-check-input" type="checkbox" name="presentes" th:value="${i.id}" th:checked="${i.presente}" th:aria-label="|Presença de ${i.usuario.nome}|">
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p th:if="${evento.status.name() == 'ENCERRADO'}">As presenças foram consolidadas no encerramento do evento.</p>
+        <button th:unless="${evento.status.name() == 'ENCERRADO'}" class="btn btn-primary">Salvar presença</button>
+      </form>
+    </main>
+    <footer th:replace="~{fragments/layout :: rodape}"></footer>
+  </body>
+</html>
