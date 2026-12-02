@@ -2,9 +2,8 @@
 
 Sistema de gestão de eventos acadêmicos para a disciplina Tópicos em Java para a Web do IFCE. O visitante consulta a programação, o participante reserva vagas, o organizador registra presença e a aplicação emite um certificado com a carga horária efetivamente cumprida.
 
-- **Integrante 1** — [preencher nome]
-- **Integrante 2** — [preencher nome ou indicar trabalho individual]
-- **Vídeo da equipe** — [preencher link de acesso após a gravação]. O [roteiro de demonstração](docs/roteiro-video.md) reserva menos de dez minutos para a apresentação.
+- **Integrante** — Antônio Lucas Carvalho do Nascimento
+- **Vídeo do projeto** — https://youtu.be/zYEyz2X8-xQ
 
 ## Início rápido com Docker
 
